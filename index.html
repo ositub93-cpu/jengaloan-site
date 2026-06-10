@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>JengaLoan – Ethical Harvest-Aligned Micro-Credit</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --g:#1DB954;--gd:#17a349;--dk:#0d1117;--dk2:#161b22;--dk3:#1e2530;
+  --c1:#18222e;--c2:#1d2a38;--tx:#eef2f7;--t2:#7d92aa;--t3:#3f5268;
+  --am:#f5a623;--rd:#e63946;--bl:#3a86ff;--pu:#7c4dff;
+  --rs:12px;--rx:8px;--r:18px;
+}
+html,body{width:100%;background:var(--dk);font-family:'Fredoka',sans-serif;color:var(--tx);overflow-x:hidden}
+.app{width:100%;max-width:420px;margin:0 auto;background:var(--dk);min-height:100vh;position:relative}
+.scr{display:none;flex-direction:column;min-height:100vh;animation:fi .25s ease}
+.scr.on{display:flex}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shim{0%{background-position:-500px 0}100%{background-position:500px 0}}
+@keyframes growBar{from{width:0}to{width:100%}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:80px}
+.sc::-webkit-scrollbar{display:none}
+.topb{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px;position:sticky;top:0;z-index:20;background:var(--dk)}
+.topbt{font-size:17px;font-weight:600}
+.bk,.ib{width:36px;height:36px;border-radius:50%;background:var(--c1);border:none;color:var(--tx);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s;flex-shrink:0}
+.bk:active,.ib:active{transform:scale(.88);background:var(--c2)}
+.bn{display:flex;background:var(--dk2);border-top:1px solid rgba(255,255,255,.05);padding:8px 0 14px;position:sticky;bottom:0;z-index:20}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 2px;color:var(--t3);transition:color .2s;position:relative}
+.ni.on{color:var(--g)}
+.ni svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ni span{font-size:10px;font-weight:500}
+.ni:active{transform:scale(.88)}
+.ndot{position:absolute;top:2px;right:calc(50% - 14px);width:7px;height:7px;border-radius:50%;background:var(--rd);border:2px solid var(--dk2)}
+.bp{width:100%;padding:14px;background:var(--g);color:#fff;border:none;border-radius:var(--rs);font-family:'Fredoka',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .18s;display:block;margin-bottom:10px}
+.bp:active{transform:scale(.97);background:var(--gd)}
+.bs{width:100%;padding:13px;background:transparent;color:var(--g);border:1.5px solid var(--g);border-radius:var(--rs);font-family:'Fredoka',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:all .18s;display:block;margin-bottom:10px}
+.bs:active{transform:scale(.97)}
+.bdanger{width:100%;padding:13px;background:rgba(230,57,70,.1);color:var(--rd);border:1.5px solid rgba(230,57,70,.25);border-radius:var(--rs);font-family:'Fredoka',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .18s;display:block;margin-bottom:10px}
+.bsm{padding:7px 13px;background:transparent;color:var(--g);border:1.5px solid var(--g);border-radius:var(--rx);font-family:'Fredoka',sans-serif;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s}
+.bsm:active{transform:scale(.93)}
+.bsm.solid{background:var(--g);color:#fff}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fl{font-size:12px;font-weight:500;color:var(--t2)}
+.fi{width:100%;padding:12px 14px;background:var(--c1);border:1.5px solid rgba(255,255,255,.07);border-radius:var(--rs);color:var(--tx);font-family:'Fredoka',sans-serif;font-size:14px;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.fi:focus{border-color:var(--g)}
+.fi::placeholder{color:var(--t3)}
+select.fi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237d92aa' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.iw{position:relative}.iw .fi{padding-right:42px}
+.ii{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--t2);font-size:16px;user-select:none}
+.card{background:var(--c1);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.cards{background:var(--c1);border-radius:var(--rs);padding:14px;margin-bottom:8px}
+.cardxs{background:var(--dk3);border-radius:var(--rx);padding:11px}
+.bdg{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.g_{background:rgba(29,185,84,.13);color:var(--g)}
+.a_{background:rgba(245,166,35,.13);color:var(--am)}
+.r_{background:rgba(230,57,70,.13);color:var(--rd)}
+.b_{background:rgba(58,134,255,.13);color:var(--bl)}
+.p_{background:rgba(124,77,255,.13);color:var(--pu)}
+.sk{background:linear-gradient(90deg,var(--c1) 0,var(--c2) 250px,var(--c1) 500px);background-size:700px;animation:shim 1.4s infinite;border-radius:var(--rs)}
+.chip{display:inline-flex;align-items:center;padding:8px 12px;background:var(--c1);border:1.5px solid rgba(255,255,255,.06);border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;transition:all .18s;user-select:none}
+.chip.on{background:rgba(29,185,84,.12);border-color:var(--g);color:var(--g)}
+.chip:active{transform:scale(.92)}
+.tgl{width:42px;height:23px;background:var(--t3);border-radius:12px;position:relative;cursor:pointer;transition:background .28s;flex-shrink:0}
+.tgl.on{background:var(--g)}
+.tgl::after{content:'';position:absolute;width:17px;height:17px;background:#fff;border-radius:50%;top:3px;left:3px;transition:transform .28s}
+.tgl.on::after{transform:translateX(19px)}
+.tst{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(12px);background:rgba(20,28,38,.97);color:var(--tx);padding:10px 18px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:all .25s;z-index:9999;pointer-events:none;border:1px solid rgba(255,255,255,.08);max-width:340px;text-align:center;white-space:nowrap}
+.tst.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:0 18px;margin:14px 0 9px}
+.st{font-size:15px;font-weight:600}
+.sa{font-size:12px;color:var(--g);background:none;border:none;cursor:pointer;font-family:'Fredoka',sans-serif;font-weight:500}
+.dvd{display:flex;align-items:center;gap:10px;color:var(--t3);font-size:12px;margin:14px 0}
+.dvd::before,.dvd::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07)}
+.sr{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--c1);cursor:pointer;margin-bottom:1px;transition:background .15s}
+.sr:first-child{border-radius:var(--rs) var(--rs) 4px 4px}
+.sr:last-child{border-radius:4px 4px var(--rs) var(--rs);margin-bottom:0}
+.sr:only-child{border-radius:var(--rs)}
+.sr:active{background:var(--c2)}
+.sico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.prog{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.prog-b{height:100%;border-radius:3px;transition:width .8s ease}
+.tab{flex:1;padding:8px;border:none;background:transparent;color:var(--t2);font-family:'Fredoka',sans-serif;font-size:12px;font-weight:500;cursor:pointer;border-radius:var(--rx);transition:all .2s}
+.tab.on{background:var(--dk3);color:var(--tx)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SPLASH -->
+<div class="scr on" id="splash" style="justify-content:center;align-items:center;gap:20px;text-align:center;padding:40px 28px">
+  <div style="animation:pop .7s ease">
+    <svg width="78" height="78" viewBox="0 0 78 78" style="display:block;margin:0 auto 16px">
+      <rect width="78" height="78" rx="21" fill="#1a3a2a"/>
+      <path d="M20 52 L39 23 L58 52" stroke="#1DB954" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="39" cy="23" r="5.5" fill="#1DB954"/>
+      <path d="M27 43 Q39 37 51 43" stroke="#1DB954" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <path d="M23 52 Q39 44 55 52" stroke="rgba(29,185,84,.35)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div style="font-size:32px;font-weight:700;color:var(--g);margin-bottom:6px">JengaLoan</div>
+    <div style="font-size:14px;color:var(--t2);line-height:1.65;max-width:240px;margin:0 auto">Ethical micro-credit aligned to your harvest cycle. Dignity-first lending for Kenya.</div>
+  </div>
+  <div style="width:48px;height:4px;background:var(--c1);border-radius:2px;overflow:hidden;margin-top:4px">
+    <div style="height:100%;background:var(--g);border-radius:2px;animation:growBar 2.2s ease forwards"></div>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div class="scr" id="welcome">
+  <div class="sc" style="padding-bottom:28px">
+    <div style="padding:38px 22px 18px;text-align:center">
+      <div style="font-size:44px;margin-bottom:14px">🌾</div>
+      <h1 style="font-size:26px;font-weight:700;line-height:1.28;margin-bottom:9px">Grow Your Financial <span style="color:var(--g)">Roots</span></h1>
+      <p style="font-size:14px;color:var(--t2);line-height:1.65">Credit aligned to your harvest — not a banker's calendar. Access ethical micro-credit with dignity.</p>
+    </div>
+    <div style="padding:0 18px;display:flex;flex-direction:column;gap:9px;margin-bottom:24px">
+      <div style="background:var(--c1);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center">
+        <div style="font-size:22px;flex-shrink:0">🤖</div>
+        <div><div style="font-weight:600;font-size:13px;margin-bottom:2px">3-Agent AI Pipeline</div><div style="font-size:12px;color:var(--t2)">Scout, Guardian &amp; Hunter agents work in sequence for your best outcome</div></div>
+      </div>
+      <div style="background:var(--c1);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center">
+        <div style="font-size:22px;flex-shrink:0">🛡️</div>
+        <div><div style="font-weight:600;font-size:13px;margin-bottom:2px">Dignity-First Lending</div><div style="font-size:12px;color:var(--t2)">No predatory rates. No dehumanising language. Human oversight always.</div></div>
+      </div>
+      <div style="background:var(--c1);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center">
+        <div style="font-size:22px;flex-shrink:0">📲</div>
+        <div><div style="font-weight:600;font-size:13px;margin-bottom:2px">USSD + M-Pesa Ready</div><div style="font-size:12px;color:var(--t2)">Works on any phone, any network, anywhere in Kenya (*483#)</div></div>
+      </div>
+    </div>
+    <div style="padding:0 18px">
+      <button class="bp" onclick="nav('register')">Create Free Account</button>
+      <button class="bs" style="margin-bottom:0" onclick="nav('login')">Sign In to JengaLoan</button>
+    </div>
+    <div style="text-align:center;margin-top:14px;font-size:11px;color:var(--t3)">Protected under Kenya's Data Protection Act 2019</div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="scr" id="login">
+  <div class="topb"><button class="bk" onclick="nav('welcome')">←</button><span class="topbt">Sign In</span><div style="width:36px"></div></div>
+  <div class="sc" style="padding-bottom:28px">
+    <div style="padding:16px 22px 0;text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">👋</div>
+      <div style="font-size:20px;font-weight:700;margin-bottom:3px">Welcome back</div>
+      <div style="font-size:13px;color:var(--t2)">Sign in to your JengaLoan account</div>
+    </div>
+    <div style="padding:20px 22px 0">
+      <div class="fg"><label class="fl">Email Address</label><input class="fi" type="email" id="le" placeholder="you@example.com"></div>
+      <div class="fg"><label class="fl">Password</label><div class="iw"><input class="fi" type="password" id="lp" placeholder="••••••••"><span class="ii" onclick="tpw('lp',this)">👁</span></div></div>
+      <div style="text-align:right;margin-bottom:16px"><button style="background:none;border:none;color:var(--g);font-family:'Fredoka',sans-serif;font-size:13px;cursor:pointer;padding:4px" onclick="nav('reset')">Forgot Password?</button></div>
+      <button class="bp" onclick="doLogin()">Sign In →</button>
+      <div class="dvd">or</div>
+      <button class="bs" style="margin-bottom:0" onclick="nav('register')">Create an Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="scr" id="register">
+  <div class="topb"><button class="bk" onclick="nav('welcome')">←</button><span class="topbt">Create Account</span><div style="width:36px"></div></div>
+  <div class="sc" style="padding-bottom:28px">
+    <div style="padding:8px 22px 0">
+      <div style="display:flex;align-items:center;gap:5px;margin-bottom:16px">
+        <div id="rs1" style="flex:1;height:5px;border-radius:3px;background:var(--g);transition:background .3s"></div>
+        <div id="rs2" style="flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.1);transition:background .3s"></div>
+        <div id="rs3" style="flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.1);transition:background .3s"></div>
+        <span id="rsl" style="font-size:11px;color:var(--t2);margin-left:6px">1/3</span>
+      </div>
+      <div id="rp1">
+        <div style="font-size:13px;font-weight:600;color:var(--t2);margin-bottom:14px">Personal Information</div>
+        <div class="fg"><label class="fl">Full Name</label><input class="fi" id="r_name" placeholder="e.g. Grace Wanjiku"></div>
+        <div class="fg"><label class="fl">Phone Number</label><input class="fi" id="r_phone" placeholder="+254 7XX XXX XXX" type="tel"></div>
+        <div class="fg"><label class="fl">Email Address</label><input class="fi" id="r_email" placeholder="you@example.com" type="email"></div>
+        <div class="fg"><label class="fl">County</label>
+          <select class="fi"><option value="">Select county...</option><option>Kakamega</option><option>Kisumu</option><option>Nairobi</option><option>Nakuru</option><option>Meru</option><option>Kitui</option><option>Machakos</option><option>Bungoma</option><option>Siaya</option><option>Uasin Gishu</option></select>
+        </div>
+        <button class="bp" onclick="rStep(2)">Continue →</button>
+      </div>
+      <div id="rp2" style="display:none">
+        <div style="font-size:13px;font-weight:600;color:var(--t2);margin-bottom:14px">Financial Details</div>
+        <div class="fg"><label class="fl">Occupation</label>
+          <select class="fi"><option value="">Select...</option><option>Maize Farmer</option><option>Matooke Farmer</option><option>Market Vendor</option><option>Livestock Keeper</option><option>Boda Boda Operator</option><option>Dairy Farmer</option><option>Other Smallholder</option></select>
+        </div>
+        <div class="fg"><label class="fl">Monthly Income (KES)</label><input class="fi" placeholder="e.g. 15000" type="number" min="0"></div>
+        <div class="fg"><label class="fl">M-Pesa Linked Number</label><input class="fi" placeholder="+254 7XX XXX XXX" type="tel"></div>
+        <div class="fg"><label class="fl">Next Expected Harvest</label>
+          <select class="fi"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option selected>November</option><option>December</option></select>
+        </div>
+        <div style="display:flex;gap:8px"><button class="bs" onclick="rStep(1)" style="width:auto;padding:13px 20px;margin:0">← Back</button><button class="bp" onclick="rStep(3)" style="margin:0">Continue →</button></div>
+      </div>
+      <div id="rp3" style="display:none">
+        <div style="font-size:13px;font-weight:600;color:var(--t2);margin-bottom:14px">Create Your Password</div>
+        <div class="fg"><label class="fl">Password</label><div class="iw"><input class="fi" type="password" id="r_pw1" placeholder="Minimum 8 characters" oninput="pwStr(this.value,'sb')"><span class="ii" onclick="tpw('r_pw1',this)">👁</span></div></div>
+        <div style="display:flex;gap:4px;height:4px;margin:-5px 0 12px">
+          <div id="sb1" style="flex:1;border-radius:2px;background:rgba(255,255,255,.08)"></div>
+          <div id="sb2" style="flex:1;border-radius:2px;background:rgba(255,255,255,.08)"></div>
+          <div id="sb3" style="flex:1;border-radius:2px;background:rgba(255,255,255,.08)"></div>
+          <div id="sb4" style="flex:1;border-radius:2px;background:rgba(255,255,255,.08)"></div>
+        </div>
+        <div class="fg"><label class="fl">Confirm Password</label><div class="iw"><input class="fi" type="password" id="r_pw2" placeholder="Repeat your password"><span class="ii" onclick="tpw('r_pw2',this)">👁</span></div></div>
+        <div style="background:var(--c1);border-radius:var(--rs);padding:12px;margin-bottom:14px;font-size:12px;color:var(--t2);line-height:1.65">By registering you agree to JengaLoan's <span style="color:var(--g)">Terms of Service</span> and <span style="color:var(--g)">Privacy Policy</span>. Your data is protected under Kenya's Data Protection Act 2019.</div>
+        <div style="display:flex;gap:8px"><button class="bs" onclick="rStep(2)" style="width:auto;padding:13px 20px;margin:0">← Back</button><button class="bp" onclick="doRegister()" style="margin:0">Create Account 🎉</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESET PASSWORD -->
+<div class="scr" id="reset">
+  <div class="topb"><button class="bk" onclick="nav('login')">←</button><span class="topbt">Reset Password</span><div style="width:36px"></div></div>
+  <div class="sc" style="padding-bottom:28px">
+    <div style="padding:20px 22px">
+      <div style="text-align:center;margin-bottom:24px">
+        <div style="font-size:40px;margin-bottom:12px">🔐</div>
+        <div style="font-size:17px;font-weight:600;margin-bottom:6px">Forgot your password?</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.65">Enter your registered email or phone. We'll send a secure reset link via SMS and email within 2 minutes.</div>
+      </div>
+      <div class="fg"><label class="fl">Email or Phone Number</label><input class="fi" id="rst_v" placeholder="email or +254 7XX XXX XXX"></div>
+      <button class="bp" onclick="doReset()">Send Reset Link</button>
+      <div style="text-align:center"><button style="background:none;border:none;color:var(--t2);font-family:'Fredoka',sans-serif;font-size:13px;cursor:pointer;padding:6px" onclick="nav('login')">← Back to Sign In</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- PREFERENCES -->
+<div class="scr" id="prefs">
+  <div class="topb"><div style="width:36px"></div><span class="topbt">Your Preferences</span><button style="background:none;border:none;color:var(--g);font-family:'Fredoka',sans-serif;font-size:13px;cursor:pointer" onclick="nav('home')">Skip</button></div>
+  <div class="sc" style="padding-bottom:28px">
+    <div style="padding:0 18px 8px;font-size:13px;color:var(--t2)">Help us personalise your loan experience. Select all that apply.</div>
+    <div style="padding:0 18px;margin-bottom:18px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:10px">🌾 Your Farming Season</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px"><span class="chip" onclick="tc(this)">☀️ Long Rains (Mar–May)</span><span class="chip" onclick="tc(this)">🌧 Short Rains (Oct–Dec)</span><span class="chip" onclick="tc(this)">🌿 Irrigation Year-Round</span><span class="chip on" onclick="tc(this)">📅 Multiple Harvests</span></div>
+    </div>
+    <div style="padding:0 18px;margin-bottom:18px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:10px">💰 Loan Purpose</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px"><span class="chip" onclick="tc(this)">🌱 Farm Inputs</span><span class="chip on" onclick="tc(this)">📚 School Fees</span><span class="chip" onclick="tc(this)">🏥 Medical</span><span class="chip" onclick="tc(this)">🏪 Business Stock</span><span class="chip" onclick="tc(this)">🏠 Home Repair</span><span class="chip" onclick="tc(this)">⚡ Emergency</span></div>
+    </div>
+    <div style="padding:0 18px;margin-bottom:18px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:10px">📲 Notification Channel</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px"><span class="chip on" onclick="tc(this)">📱 SMS Swahili</span><span class="chip" onclick="tc(this)">💬 WhatsApp</span><span class="chip" onclick="tc(this)">🔔 Push Alerts</span><span class="chip" onclick="tc(this)">📞 Voice Call</span></div>
+    </div>
+    <div style="padding:0 18px;margin-bottom:22px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:10px">🏦 SACCO Membership</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px"><span class="chip on" onclick="tc(this)">✅ Active Member</span><span class="chip" onclick="tc(this)">🔍 Looking to Join</span><span class="chip" onclick="tc(this)">❌ Not a Member</span></div>
+    </div>
+    <div style="padding:0 18px"><button class="bp" onclick="savePrefs()" style="margin-bottom:0">Save Preferences &amp; Continue →</button></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="scr" id="home">
+  <div class="sc">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 18px 0">
+      <div><small style="font-size:11px;color:var(--t2)">Habari, 🌾</small><h2 id="hname" style="font-size:19px;font-weight:600;line-height:1.2">Grace Wanjiku</h2></div>
+      <div style="display:flex;gap:8px">
+        <button class="ib" onclick="nav('notifs')" style="position:relative">🔔<span id="nbadge" class="ndot" style="display:none"></span></button>
+        <div id="havatar" style="width:36px;height:36px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;cursor:pointer" onclick="nav('profile')">GW</div>
+      </div>
+    </div>
+    <div style="margin:14px 18px;background:linear-gradient(145deg,#1a3828,#0e2018);border-radius:var(--r);padding:20px;border:1px solid rgba(29,185,84,.18)">
+      <div style="font-size:11px;color:rgba(240,244,248,.5);margin-bottom:2px">Active Loan Balance</div>
+      <div style="font-size:30px;font-weight:700;color:#fff;margin-bottom:10px"><span style="font-size:14px;opacity:.6;font-weight:400">KES </span>15,000</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px"><span class="bdg g_">✓ On Track</span><span style="font-size:11px;color:rgba(240,244,248,.4)">Next payment: Nov 1</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button onclick="nav('apply')" style="padding:10px;background:rgba(255,255,255,.09);border:none;border-radius:var(--rs);color:#fff;font-family:'Fredoka',sans-serif;font-size:12px;font-weight:500;cursor:pointer">＋ Apply for Loan</button>
+        <button onclick="nav('repay')" style="padding:10px;background:rgba(255,255,255,.09);border:none;border-radius:var(--rs);color:#fff;font-family:'Fredoka',sans-serif;font-size:12px;font-weight:500;cursor:pointer">↩ Repay Now</button>
+      </div>
+    </div>
+    <div class="sh"><span class="st">Quick Actions</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 18px">
+      <div onclick="nav('eligibility')" style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:7px 3px"><div style="width:46px;height:46px;border-radius:13px;background:var(--c1);display:flex;align-items:center;justify-content:center;font-size:19px">📊</div><span style="font-size:10px;color:var(--t2)">Score</span></div>
+      <div onclick="nav('agents')" style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:7px 3px"><div style="width:46px;height:46px;border-radius:13px;background:var(--c1);display:flex;align-items:center;justify-content:center;font-size:19px">🤖</div><span style="font-size:10px;color:var(--t2)">Agents</span></div>
+      <div onclick="nav('sacco')" style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:7px 3px"><div style="width:46px;height:46px;border-radius:13px;background:var(--c1);display:flex;align-items:center;justify-content:center;font-size:19px">🤝</div><span style="font-size:10px;color:var(--t2)">SACCO</span></div>
+      <div onclick="nav('ussd')" style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:7px 3px"><div style="width:46px;height:46px;border-radius:13px;background:var(--c1);display:flex;align-items:center;justify-content:center;font-size:19px">📞</div><span style="font-size:10px;color:var(--t2)">USSD</span></div>
+    </div>
+    <div class="sh" style="margin-top:14px"><span class="st">Loan Products</span><button class="sa" onclick="toast('Viewing all loan products')">See All</button></div>
+    <div id="carousel" style="display:flex;gap:10px;padding:0 18px 8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch">
+      <div onclick="pickLoan(this,'Harvest Bridge')" class="lc" style="min-width:168px;background:var(--c1);border-radius:var(--r);padding:15px;scroll-snap-align:start;cursor:pointer;border:1.5px solid var(--g);flex-shrink:0"><div style="width:38px;height:38px;border-radius:11px;background:rgba(29,185,84,.15);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px">🌽</div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Harvest Bridge</div><div style="font-size:11px;color:var(--t2);line-height:1.5">Repayment tied to your harvest date</div><div style="font-size:12px;color:var(--g);font-weight:600;margin-top:8px">From 8% p.a.</div></div>
+      <div onclick="pickLoan(this,'School Fees')" class="lc" style="min-width:168px;background:var(--c1);border-radius:var(--r);padding:15px;scroll-snap-align:start;cursor:pointer;border:1.5px solid transparent;flex-shrink:0"><div style="width:38px;height:38px;border-radius:11px;background:rgba(58,134,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px">📚</div><div style="font-size:13px;font-weight:600;margin-bottom:3px">School Fees</div><div style="font-size:11px;color:var(--t2);line-height:1.5">Cover fees, repay after harvest</div><div style="font-size:12px;color:var(--g);font-weight:600;margin-top:8px">From 10% p.a.</div></div>
+      <div onclick="pickLoan(this,'Farm Inputs')" class="lc" style="min-width:168px;background:var(--c1);border-radius:var(--r);padding:15px;scroll-snap-align:start;cursor:pointer;border:1.5px solid transparent;flex-shrink:0"><div style="width:38px;height:38px;border-radius:11px;background:rgba(245,166,35,.15);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px">🌱</div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Farm Inputs</div><div style="font-size:11px;color:var(--t2);line-height:1.5">Seeds, fertilizer &amp; tools</div><div style="font-size:12px;color:var(--g);font-weight:600;margin-top:8px">From 7% p.a.</div></div>
+      <div onclick="pickLoan(this,'Emergency Shield')" class="lc" style="min-width:168px;background:var(--c1);border-radius:var(--r);padding:15px;scroll-snap-align:start;cursor:pointer;border:1.5px solid transparent;flex-shrink:0"><div style="width:38px;height:38px;border-radius:11px;background:rgba(230,57,70,.15);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px">🚨</div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Emergency Shield</div><div style="font-size:11px;color:var(--t2);line-height:1.5">24-hr disbursement for crises</div><div style="font-size:12px;color:var(--g);font-weight:600;margin-top:8px">From 12% p.a.</div></div>
+      <div onclick="pickLoan(this,'Business Boost')" class="lc" style="min-width:168px;background:var(--c1);border-radius:var(--r);padding:15px;scroll-snap-align:start;cursor:pointer;border:1.5px solid transparent;flex-shrink:0"><div style="width:38px;height:38px;border-radius:11px;background:rgba(124,77,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px">🏪</div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Business Boost</div><div style="font-size:11px;color:var(--t2);line-height:1.5">Market vendor working capital</div><div style="font-size:12px;color:var(--g);font-weight:600;margin-top:8px">From 9% p.a.</div></div>
+    </div>
+    <div style="margin:6px 18px 0;background:#18301e;border:1px solid rgba(29,185,84,.18);border-radius:var(--r);padding:15px;display:flex;gap:12px">
+      <div style="font-size:22px;flex-shrink:0">🤖</div>
+      <div><div style="font-size:10px;color:var(--g);font-weight:600;letter-spacing:.7px;text-transform:uppercase;margin-bottom:3px">Scout Agent · Mwongozo</div><div style="font-size:13px;line-height:1.6">Mambo! Maize harvest is <strong>6 weeks away</strong>. Save KES 50 daily to build your repayment buffer. 🌽</div><button onclick="nav('harvest')" style="margin-top:8px;background:transparent;border:none;color:var(--g);font-family:'Fredoka',sans-serif;font-size:12px;cursor:pointer;padding:0">View harvest plan →</button></div>
+    </div>
+    <div class="sh" style="margin-top:14px"><span class="st">Recent Activity</span><button class="sa" onclick="nav('history')">History</button></div>
+    <div id="actlist" style="padding:0 18px"></div>
+    <div style="height:10px"></div>
+  </div>
+  <div class="bn">
+    <div class="ni on" onclick="bnav(this,'home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+    <div class="ni" onclick="bnav(this,'apply')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>Apply</span></div>
+    <div class="ni" onclick="bnav(this,'eligibility')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Score</span></div>
+    <div class="ni" onclick="bnav(this,'profile')"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+    <div class="ni" onclick="bnav(this,'settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Settings</span></div>
+  </div>
+</div>
+
+<!-- APPLY -->
+<div class="scr" id="apply">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">Apply for Loan</span><div style="width:36px"></div></div>
+  <div class="sc">
+    <div style="padding:0 18px">
+      <div class="card" style="margin-top:4px"><div style="font-size:11px;color:var(--t2);margin-bottom:2px">Your pre-approved limit</div><div style="font-size:28px;font-weight:700;color:var(--g);margin-bottom:5px">KES 25,000</div><span class="bdg g_">✓ Scout Agent Verified</span></div>
+      <div class="fg"><label class="fl">Loan Amount (KES)</label><input class="fi" type="number" id="la_amt" placeholder="e.g. 15000" oninput="calcLoan()"></div>
+      <div class="fg"><label class="fl">Loan Purpose</label><select class="fi"><option>Harvest Bridge</option><option>School Fees</option><option>Farm Inputs</option><option>Medical Emergency</option><option>Business Stock</option><option>Home Repair</option></select></div>
+      <div class="fg"><label class="fl">Repayment Period</label><select class="fi" id="la_per" onchange="calcLoan()"><option value="3">3 months</option><option value="6" selected>6 months — harvest-aligned</option><option value="9">9 months</option><option value="12">12 months</option></select></div>
+      <div id="la_summ" style="display:none" class="card">
+        <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:11px">Loan Summary</div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="color:var(--t2);font-size:13px">Monthly Payment</span><span style="font-weight:600;font-size:13px" id="la_mo">—</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="color:var(--t2);font-size:13px">Total Interest</span><span style="font-weight:600;font-size:13px;color:var(--am)" id="la_int">—</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:var(--t2);font-size:13px">Total Repayment</span><span style="font-weight:600;font-size:13px;color:var(--g)" id="la_tot">—</span></div>
+      </div>
+      <div style="background:rgba(29,185,84,.07);border-left:3px solid var(--g);border-radius:0 var(--rx) var(--rx) 0;padding:12px;margin-bottom:14px;font-size:12px;color:var(--t2);line-height:1.65">🛡️ <strong style="color:var(--tx)">Guardian Agent</strong> auto-approves up to KES 15,000. Higher amounts are reviewed by a SACCO officer using the Dignity Brief — no humiliating standard bank forms.</div>
+      <button class="bp" onclick="submitLoan()" style="margin-bottom:0">Submit Application 🚀</button>
+    </div>
+  </div>
+  <div class="bn"><div class="ni" onclick="bnav(this,'home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div><div class="ni on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>Apply</span></div><div class="ni" onclick="bnav(this,'eligibility')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Score</span></div><div class="ni" onclick="bnav(this,'profile')"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div><div class="ni" onclick="bnav(this,'settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Settings</span></div></div>
+</div>
+
+<!-- ELIGIBILITY -->
+<div class="scr" id="eligibility">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">Eligibility Score</span><div style="width:36px"></div></div>
+  <div class="sc">
+    <div style="display:flex;flex-direction:column;align-items:center;padding:22px 18px 14px">
+      <div style="position:relative;width:150px;height:150px">
+        <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="#1DB954" stroke-width="12" stroke-dasharray="389.56" stroke-dashoffset="97.39" stroke-linecap="round" transform="rotate(-90 75 75)"/></svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:32px;font-weight:700;color:var(--g)">750</span><span style="font-size:11px;color:var(--t2)">JengaScore</span></div>
+      </div>
+      <span class="bdg g_" style="margin-top:10px;font-size:12px">✅ Excellent Standing</span>
+      <p style="font-size:12px;color:var(--t2);text-align:center;margin-top:5px">Qualifies for up to <strong style="color:var(--tx)">KES 25,000</strong> across all products</p>
+    </div>
+    <div style="padding:0 18px">
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Score Breakdown</div>
+      <div class="cards"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;font-weight:500">M-Pesa Consistency</span><span class="bdg g_">High</span></div><div class="prog"><div class="prog-b" style="width:88%;background:var(--g)"></div></div></div>
+      <div class="cards"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;font-weight:500">Harvest Regularity</span><span class="bdg g_">Stable</span></div><div class="prog"><div class="prog-b" style="width:76%;background:var(--g)"></div></div></div>
+      <div class="cards"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;font-weight:500">Repayment History</span><span class="bdg a_">Good</span></div><div class="prog"><div class="prog-b" style="width:65%;background:var(--am)"></div></div></div>
+      <div class="cards"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;font-weight:500">SACCO Membership</span><span class="bdg g_">Active</span></div><div class="prog"><div class="prog-b" style="width:95%;background:var(--g)"></div></div></div>
+      <div style="margin-top:8px"><button class="bp" onclick="nav('apply')" style="margin-bottom:0">Apply with This Score →</button></div>
+    </div>
+  </div>
+  <div class="bn"><div class="ni" onclick="bnav(this,'home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div><div class="ni" onclick="bnav(this,'apply')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>Apply</span></div><div class="ni on"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Score</span></div><div class="ni" onclick="bnav(this,'profile')"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div><div class="ni" onclick="bnav(this,'settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Settings</span></div></div>
+</div>
+
+<!-- PROFILE -->
+<div class="scr" id="profile">
+  <div class="topb"><div style="width:36px"></div><span class="topbt">My Profile</span><button class="ib" onclick="nav('update-profile')">✏️</button></div>
+  <div class="sc">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 18px 16px">
+      <div style="position:relative"><div id="p_avatar" style="width:72px;height:72px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff">GW</div><div onclick="toast('📸 Tap to change photo')" style="position:absolute;bottom:0;right:0;width:24px;height:24px;background:var(--dk2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;border:2px solid var(--dk)">📷</div></div>
+      <div id="p_name" style="font-size:19px;font-weight:700">Grace Wanjiku</div>
+      <div style="font-size:12px;color:var(--t2)">JL-2024-KAK-0042 · Kakamega County</div>
+      <span class="bdg g_">✓ Verified Member</span>
+    </div>
+    <div style="padding:0 18px">
+      <div class="cards" style="margin-bottom:14px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--t2);font-size:13px">Phone</span><span style="font-size:13px;font-weight:500">+254 712 345 678</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--t2);font-size:13px">Email</span><span style="font-size:13px;font-weight:500">grace@example.com</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--t2);font-size:13px">Occupation</span><span style="font-size:13px;font-weight:500">Maize Farmer</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--t2);font-size:13px">Monthly Income</span><span style="font-size:13px;font-weight:500">KES 18,000</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--t2);font-size:13px">Next Harvest</span><span style="font-size:13px;font-weight:500">November 2025</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--t2);font-size:13px">M-Pesa</span><span style="font-size:13px;font-weight:500">+254 712 345 678</span></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px">
+        <div style="background:var(--c1);border-radius:var(--rs);padding:14px;text-align:center"><div style="font-size:24px;font-weight:700;color:var(--g)">3</div><div style="font-size:11px;color:var(--t2)">Loans Taken</div></div>
+        <div style="background:var(--c1);border-radius:var(--rs);padding:14px;text-align:center"><div style="font-size:24px;font-weight:700;color:var(--g)">100%</div><div style="font-size:11px;color:var(--t2)">Repayment Rate</div></div>
+      </div>
+      <button class="bp" onclick="nav('update-profile')">Update Profile</button>
+      <button class="bs" onclick="nav('change-password')">Change Password</button>
+      <button class="bs" style="margin-bottom:0" onclick="nav('prefs')">Update Loan Preferences</button>
+    </div>
+  </div>
+  <div class="bn"><div class="ni" onclick="bnav(this,'home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div><div class="ni" onclick="bnav(this,'apply')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>Apply</span></div><div class="ni" onclick="bnav(this,'eligibility')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Score</span></div><div class="ni on"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div><div class="ni" onclick="bnav(this,'settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Settings</span></div></div>
+</div>
+
+<!-- UPDATE PROFILE -->
+<div class="scr" id="update-profile">
+  <div class="topb"><button class="bk" onclick="nav('profile')">←</button><span class="topbt">Update Profile</span><div style="width:36px"></div></div>
+  <div class="sc" style="padding-bottom:28px">
+    <div style="padding:0 22px">
+      <div style="display:flex;justify-content:center;padding:18px 0 16px">
+        <div style="position:relative"><div id="up_av" style="width:68px;height:68px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff">GW</div><div onclick="toast('📸 Camera opened')" style="position:absolute;bottom:0;right:0;width:22px;height:22px;background:var(--dk2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;border:2px solid var(--dk)">📷</div></div>
+      </div>
+      <div class="fg"><label class="fl">Full Name</label><input class="fi" id="up_name" value="Grace Wanjiku"></div>
+      <div class="fg"><label class="fl">Phone Number</label><input class="fi" value="+254 712 345 678" type="tel"></div>
+      <div class="fg"><label class="fl">Email Address</label><input class="fi" value="grace@example.com" type="email"></div>
+      <div class="fg"><label class="fl">County</label><select class="fi"><option selected>Kakamega</option><option>Kisumu</option><option>Nairobi</option><option>Nakuru</option><option>Meru</option><option>Kitui</option></select></div>
+      <div class="fg"><label class="fl">Occupation</label><select class="fi"><option selected>Maize Farmer</option><option>Matooke Farmer</option><option>Market Vendor</option><option>Livestock Keeper</option><option>Boda Boda Operator</option></select></div>
+      <div class="fg"><label class="fl">Monthly Income (KES)</label><input class="fi" value="18000" type="number" min="0"></div>
+      <div class="fg"><label class="fl">M-Pesa Number</label><input class="fi" value="+254 712 345 678" type="tel"></div>
+      <div class="fg"><label class="fl">Next Harvest Month</label><select class="fi"><option>October</option><option selected>November</option><option>December</option><option>January</option></select></div>
+      <div style="display:flex;gap:8px;margin-top:4px"><button class="bs" onclick="nav('profile')" style="width:auto;padding:13px 20px;margin:0">Cancel</button><button class="bp" onclick="saveProfile()" style="margin:0">Save Changes</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHANGE PASSWORD -->
+<div class="scr" id="change-password">
+  <div class="topb"><button class="bk" onclick="nav('profile')">←</button><span class="topbt">Change Password</span><div style="width:36px"></div></div>
+  <div class="sc" style="padding-bottom:28px">
+    <div style="padding:18px 22px">
+      <div style="text-align:center;margin-bottom:22px"><div style="font-size:38px;margin-bottom:10px">🔒</div><div style="font-size:14px;color:var(--t2);line-height:1.65">Create a strong password to keep your JengaLoan account and financial data secure.</div></div>
+      <div class="fg"><label class="fl">Current Password</label><div class="iw"><input class="fi" type="password" id="cp_cur" placeholder="••••••••"><span class="ii" onclick="tpw('cp_cur',this)">👁</span></div></div>
+      <div class="fg"><label class="fl">New Password</label><div class="iw"><input class="fi" type="password" id="cp_new" placeholder="Minimum 8 characters" oninput="pwStr(this.value,'cp')"><span class="ii" onclick="tpw('cp_new',this)">👁</span></div></div>
+      <div style="display:flex;gap:4px;height:4px;margin:-5px 0 4px">
+        <div id="cp1" style="flex:1;border-radius:2px;background:rgba(255,255,255,.08)"></div>
+        <div id="cp2" style="flex:1;border-radius:2px;background:rgba(255,255,255,.08)"></div>
+        <div id="cp3" style="flex:1;border-radius:2px;background:rgba(255,255,255,.08)"></div>
+        <div id="cp4" style="flex:1;border-radius:2px;background:rgba(255,255,255,.08)"></div>
+      </div>
+      <div id="cp_hint" style="font-size:11px;color:var(--t3);margin-bottom:12px;min-height:16px"></div>
+      <div class="fg"><label class="fl">Confirm New Password</label><div class="iw"><input class="fi" type="password" id="cp_conf" placeholder="Repeat new password"><span class="ii" onclick="tpw('cp_conf',this)">👁</span></div></div>
+      <button class="bp" onclick="doChangePw()" style="margin-bottom:0">Update Password</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="scr" id="settings">
+  <div class="topb"><div style="width:36px"></div><span class="topbt">Settings</span><div style="width:36px"></div></div>
+  <div class="sc">
+    <div style="padding:10px 18px 0">
+      <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Account</div>
+      <div class="sr" onclick="nav('update-profile')"><div class="sico" style="background:rgba(29,185,84,.12)">👤</div><span style="flex:1;font-size:14px;font-weight:500">Update Profile</span><span style="color:var(--t3);font-size:18px">›</span></div>
+      <div class="sr" onclick="nav('change-password')"><div class="sico" style="background:rgba(58,134,255,.12)">🔐</div><span style="flex:1;font-size:14px;font-weight:500">Change Password</span><span style="color:var(--t3);font-size:18px">›</span></div>
+      <div class="sr" onclick="nav('prefs')"><div class="sico" style="background:rgba(245,166,35,.12)">⚙️</div><span style="flex:1;font-size:14px;font-weight:500">Loan Preferences</span><span style="color:var(--t3);font-size:18px">›</span></div>
+      <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.7px;margin:18px 0 8px">Notifications</div>
+      <div class="sr"><div class="sico" style="background:rgba(29,185,84,.12)">💬</div><span style="flex:1;font-size:14px;font-weight:500">SMS Alerts (Swahili)</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="sr"><div class="sico" style="background:rgba(29,185,84,.12)">🔔</div><span style="flex:1;font-size:14px;font-weight:500">Push Notifications</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="sr"><div class="sico" style="background:rgba(29,185,84,.12)">🌾</div><span style="flex:1;font-size:14px;font-weight:500">Scout Agent Tips</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="sr"><div class="sico" style="background:rgba(245,166,35,.12)">📞</div><span style="flex:1;font-size:14px;font-weight:500">Voice Call Alerts</span><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
+      <div class="sr"><div class="sico" style="background:rgba(230,57,70,.12)">🌡️</div><span style="flex:1;font-size:14px;font-weight:500">Drought Alerts</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.7px;margin:18px 0 8px">Privacy &amp; Security</div>
+      <div class="sr"><div class="sico" style="background:rgba(58,134,255,.12)">🛡️</div><span style="flex:1;font-size:14px;font-weight:500">Biometric Login</span><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
+      <div class="sr" onclick="toast('📁 Preparing your data export...')"><div class="sico" style="background:rgba(58,134,255,.12)">📁</div><span style="flex:1;font-size:14px;font-weight:500">Export My Data</span><span style="color:var(--t3);font-size:18px">›</span></div>
+      <div class="sr" onclick="toast('📋 Opening privacy policy...')"><div class="sico" style="background:rgba(124,77,255,.12)">📋</div><span style="flex:1;font-size:14px;font-weight:500">Privacy Policy (DPA 2019)</span><span style="color:var(--t3);font-size:18px">›</span></div>
+      <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.7px;margin:18px 0 8px">Support &amp; Safety</div>
+      <div class="sr" onclick="nav('agents')"><div class="sico" style="background:rgba(29,185,84,.12)">🤖</div><span style="flex:1;font-size:14px;font-weight:500">AI Agent Status</span><span style="color:var(--t3);font-size:18px">›</span></div>
+      <div class="sr" onclick="nav('ussd')"><div class="sico" style="background:rgba(58,134,255,.12)">📞</div><span style="flex:1;font-size:14px;font-weight:500">USSD Access (*483#)</span><span style="color:var(--t3);font-size:18px">›</span></div>
+      <div class="sr" onclick="nav('dignity')"><div class="sico" style="background:rgba(29,185,84,.12)">🛡️</div><span style="flex:1;font-size:14px;font-weight:500">Dignity Filter Settings</span><span style="color:var(--t3);font-size:18px">›</span></div>
+      <div class="sr" onclick="nav('drought')"><div class="sico" style="background:rgba(230,57,70,.12)">🌡️</div><span style="flex:1;font-size:14px;font-weight:500">Regional Drought Alerts</span><span class="bdg r_" style="font-size:10px;animation:pulse 2s infinite">● LIVE</span></div>
+      <div class="sr" onclick="toast('🆘 Connecting to emergency support...')"><div class="sico" style="background:rgba(230,57,70,.12)">🆘</div><span style="flex:1;font-size:14px;font-weight:500">Emergency Override *#799#</span><span style="color:var(--t3);font-size:18px">›</span></div>
+      <div style="margin:20px 0 36px"><button class="bdanger" onclick="doLogout()" style="margin-bottom:0">Sign Out</button></div>
+    </div>
+  </div>
+  <div class="bn"><div class="ni" onclick="bnav(this,'home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div><div class="ni" onclick="bnav(this,'apply')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>Apply</span></div><div class="ni" onclick="bnav(this,'eligibility')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Score</span></div><div class="ni" onclick="bnav(this,'profile')"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div><div class="ni on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Settings</span></div></div>
+</div>
+
+<!-- LOAN HISTORY -->
+<div class="scr" id="history">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">Loan History</span><button class="ib" onclick="toast('📄 Exporting PDF statement...')">📄</button></div>
+  <div style="display:flex;background:var(--c1);border-radius:var(--rs);padding:3px;margin:8px 18px 14px;gap:3px">
+    <button class="tab on" id="htab_all" onclick="fhist('all')">All</button>
+    <button class="tab" id="htab_active" onclick="fhist('active')">Active</button>
+    <button class="tab" id="htab_closed" onclick="fhist('closed')">Closed</button>
+  </div>
+  <div class="sc" id="hbody" style="padding:0 18px;padding-bottom:20px"></div>
+</div>
+
+<!-- LOAN DETAIL -->
+<div class="scr" id="loan-detail">
+  <div class="topb"><button class="bk" onclick="nav('history')">←</button><span class="topbt">Loan Details</span><button class="ib" onclick="toast('📥 Downloading loan agreement...')">📥</button></div>
+  <div class="sc">
+    <div style="padding:0 18px">
+      <div class="card" style="margin-top:4px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div><div style="font-size:11px;color:var(--t2);margin-bottom:2px">Harvest Bridge Loan</div><div style="font-size:27px;font-weight:700">KES 15,000</div></div><span class="bdg a_">⏳ Active</span></div>
+        <div class="prog" style="margin-bottom:5px"><div class="prog-b" style="width:40%;background:var(--am)"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-bottom:14px"><span>KES 6,000 repaid (40%)</span><span>KES 9,000 remaining</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          <div class="cardxs"><div style="font-size:10px;color:var(--t2);margin-bottom:2px">Disbursed</div><div style="font-size:12px;font-weight:600">Sep 15, 2025</div></div>
+          <div class="cardxs"><div style="font-size:10px;color:var(--t2);margin-bottom:2px">Final Due Date</div><div style="font-size:12px;font-weight:600;color:var(--am)">Mar 15, 2026</div></div>
+          <div class="cardxs"><div style="font-size:10px;color:var(--t2);margin-bottom:2px">Interest Rate</div><div style="font-size:12px;font-weight:600;color:var(--g)">8% p.a.</div></div>
+          <div class="cardxs"><div style="font-size:10px;color:var(--t2);margin-bottom:2px">Monthly Payment</div><div style="font-size:12px;font-weight:600">KES 2,563</div></div>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Repayment Schedule</div>
+      <div id="schedbody"></div>
+      <div style="margin-top:10px">
+        <button class="bp" onclick="nav('repay')">Make a Payment →</button>
+        <button class="bs" style="margin-bottom:0" onclick="toast('📞 Connecting to Sarah at Kakamega SACCO...')">Contact SACCO Officer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPAY -->
+<div class="scr" id="repay">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">Make a Payment</span><div style="width:36px"></div></div>
+  <div class="sc">
+    <div style="padding:0 18px">
+      <div class="card" style="text-align:center;margin-top:4px"><div style="font-size:11px;color:var(--t2);margin-bottom:3px">Outstanding Balance</div><div style="font-size:30px;font-weight:700">KES 9,000</div><div style="font-size:12px;color:var(--t2);margin-top:4px">Due <span style="color:var(--am);font-weight:600">November 1, 2025</span></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+        <button id="qa1" onclick="setAmt(2563,'qa1')" style="padding:11px;background:var(--c1);border:1.5px solid rgba(255,255,255,.08);border-radius:var(--rs);color:var(--tx);font-family:'Fredoka',sans-serif;font-size:12px;cursor:pointer;text-align:center;transition:border-color .2s">Monthly<br><strong>KES 2,563</strong></button>
+        <button id="qa2" onclick="setAmt(9000,'qa2')" style="padding:11px;background:var(--c1);border:1.5px solid rgba(255,255,255,.08);border-radius:var(--rs);color:var(--tx);font-family:'Fredoka',sans-serif;font-size:12px;cursor:pointer;text-align:center;transition:border-color .2s">Full Balance<br><strong>KES 9,000</strong></button>
+      </div>
+      <div class="fg"><label class="fl">Custom Amount (KES)</label><input class="fi" type="number" id="rp_amt" placeholder="Enter amount" min="1"></div>
+      <div class="fg"><label class="fl">Payment Method</label><select class="fi"><option>M-Pesa (Safaricom)</option><option>Airtel Money</option><option>Bank Transfer (KCB)</option><option>Bank Transfer (Equity)</option></select></div>
+      <div style="background:rgba(29,185,84,.07);border-left:3px solid var(--g);border-radius:0 var(--rx) var(--rx) 0;padding:11px;margin-bottom:14px;font-size:12px;color:var(--t2);line-height:1.65">💡 Paying early reduces interest and increases your JengaScore — raising your limit for the next loan.</div>
+      <button class="bp" onclick="confPay()" style="margin-bottom:0">Confirm M-Pesa Payment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="scr" id="notifs">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">Notifications</span><button class="ib" onclick="markAllRead()">✅</button></div>
+  <div class="sc" id="notifbody" style="padding:0 18px 8px"></div>
+</div>
+
+<!-- AI AGENTS -->
+<div class="scr" id="agents">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">AI Agent Pipeline</span><div style="width:36px"></div></div>
+  <div class="sc">
+    <div style="padding:0 18px 8px;font-size:13px;color:var(--t2);line-height:1.65">3 specialised agents process your loan request in sequence. Each focuses on a different dimension of your creditworthiness and wellbeing.</div>
+    <div style="padding:0 18px">
+      <div style="display:flex;gap:14px;padding:14px 0;position:relative">
+        <div style="position:absolute;left:19px;top:50px;bottom:-14px;width:2px;background:rgba(29,185,84,.2)"></div>
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;animation:pulse 2.5s infinite">🌿</div>
+        <div><div style="font-size:14px;font-weight:600;margin-bottom:3px">Scout Agent — Mwongozo</div><div style="font-size:12px;color:var(--t2);line-height:1.65">Analyses your M-Pesa history, seasonal income patterns, and district-level agricultural data. Proactively sends tips in Swahili/Sheng to help you prepare for repayment.</div><span class="bdg g_" style="margin-top:8px;display:inline-block">✓ Analysis Complete</span></div>
+      </div>
+      <div style="display:flex;gap:14px;padding:14px 0;position:relative">
+        <div style="position:absolute;left:19px;top:50px;bottom:-14px;width:2px;background:rgba(29,185,84,.1)"></div>
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;animation:pulse 2.5s .3s infinite">🛡️</div>
+        <div><div style="font-size:14px;font-weight:600;margin-bottom:3px">Guardian Agent — Mlinzi</div><div style="font-size:12px;color:var(--t2);line-height:1.65">Applies dignity-first risk assessment. Checks loan limits, vulnerability flags, and harvest timelines. Auto-approves up to KES 15,000. Applies the Dignity Filter to all outbound messages.</div><span class="bdg a_" style="margin-top:8px;display:inline-block">⏳ Reviewing Application</span></div>
+      </div>
+      <div style="display:flex;gap:14px;padding:14px 0">
+        <div style="width:38px;height:38px;border-radius:50%;border:2px solid var(--t3);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">🔗</div>
+        <div><div style="font-size:14px;font-weight:600;margin-bottom:3px">Hunter Agent — Mshawishi</div><div style="font-size:12px;color:var(--t2);line-height:1.65">Matches you with the best SACCO officer for your crop type and region. Generates a Dignity Brief so you never repeat your story. Coordinates final approval with a human touch.</div><span class="bdg" style="background:rgba(255,255,255,.06);color:var(--t3);margin-top:8px;display:inline-block">⬤ Awaiting Guardian Agent</span></div>
+      </div>
+      <div style="background:rgba(230,57,70,.07);border:1px solid rgba(230,57,70,.2);border-radius:var(--rs);padding:13px;margin-top:4px;margin-bottom:14px">
+        <div style="font-size:12px;font-weight:600;color:var(--rd);margin-bottom:4px">⛔ Emergency Override</div>
+        <div style="font-size:12px;color:var(--t2);line-height:1.65">Dial <strong style="color:var(--tx)">*#799#</strong> at any time to immediately pause all AI messages and connect to a live human SACCO officer.</div>
+      </div>
+      <button class="bs" onclick="nav('sacco')" style="margin-bottom:0">View SACCO Connect →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SACCO CONNECT -->
+<div class="scr" id="sacco">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">SACCO Connect</span><div style="width:36px"></div></div>
+  <div class="sc">
+    <div style="padding:0 18px">
+      <div class="card" style="display:flex;gap:12px;align-items:center;margin-top:4px">
+        <div style="width:50px;height:50px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0">SK</div>
+        <div><div style="font-size:15px;font-weight:600">Sarah Kamau</div><div style="font-size:12px;color:var(--t2)">Loan Officer · Kakamega Farmers SACCO</div><span class="bdg g_" style="margin-top:4px;display:inline-block">🟢 Available Now</span></div>
+      </div>
+      <div style="background:rgba(29,185,84,.07);border-left:3px solid var(--g);border-radius:0 var(--rs) var(--rs) 0;padding:13px;margin-bottom:13px;font-size:12px;color:var(--t2);line-height:1.7"><strong style="color:var(--tx);display:block;margin-bottom:4px">Dignity Brief Ready</strong>"Grace is a loyal SACCO member. Needs KES 28,000 for school fees. Maize harvest delayed by drought. Suggest a 6-month repayment plan aligned to November harvest. <em>Use the Ujima Empathy Script. Do not use standard bank forms.</em>"</div>
+      <div class="cards" style="margin-bottom:13px">
+        <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Nearby SACCOs</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:10px"><div><div style="font-size:13px;font-weight:500">Kakamega Farmers SACCO</div><div style="font-size:11px;color:var(--t3)">3.2 km · Maize specialists · <span class="bdg g_" style="font-size:10px">Recommended</span></div></div><button class="bsm solid" onclick="toast('Connecting to Kakamega Farmers SACCO...')">Connect</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:10px"><div><div style="font-size:13px;font-weight:500">Western Kenya Agri-SACCO</div><div style="font-size:11px;color:var(--t3)">7.8 km · Multi-crop</div></div><button class="bsm" onclick="toast('Connecting to Western Kenya Agri-SACCO...')">Connect</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:500">Mumias Sugar SACCO</div><div style="font-size:11px;color:var(--t3)">14 km · Sugar &amp; cereal farmers</div></div><button class="bsm" onclick="toast('Connecting to Mumias Sugar SACCO...')">Connect</button></div>
+      </div>
+      <button class="bp" onclick="toast('📞 Calling Sarah Kamau...')">📞 Call Sarah Now</button>
+      <button class="bs" style="margin-bottom:0" onclick="toast('💬 WhatsApp message sent to Sarah')">💬 WhatsApp Sarah</button>
+    </div>
+  </div>
+</div>
+
+<!-- HARVEST PLAN -->
+<div class="scr" id="harvest">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">Harvest Plan</span><button class="ib" onclick="toast('📤 Sharing via WhatsApp...')">📤</button></div>
+  <div class="sc">
+    <div style="padding:0 18px">
+      <div style="background:#18301e;border:1px solid rgba(29,185,84,.18);border-radius:var(--r);padding:15px;display:flex;gap:12px;margin-top:4px;margin-bottom:12px">
+        <div style="font-size:24px;flex-shrink:0">🌽</div>
+        <div><div style="font-size:10px;color:var(--g);font-weight:600;letter-spacing:.7px;text-transform:uppercase;margin-bottom:3px">Scout Agent · Mwongozo</div><div style="font-size:13px;line-height:1.65">Harvest projected for <strong>Nov 15, 2025</strong>. Expected yield: <strong>18–22 bags</strong>. Market price forecast: KES 3,200–3,500/bag. Estimated gross: <strong style="color:var(--g)">KES 57,600–77,000</strong>.</div></div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Savings Envelope</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><div style="font-size:11px;color:var(--t2);margin-bottom:2px">Saved so far</div><div style="font-size:22px;font-weight:700;color:var(--g)">KES 3,150</div></div><div style="text-align:right"><div style="font-size:11px;color:var(--t2);margin-bottom:2px">Target</div><div style="font-size:22px;font-weight:700">KES 7,500</div></div></div>
+        <div class="prog" style="margin-bottom:5px"><div class="prog-b" style="width:42%;background:var(--g)"></div></div>
+        <div style="font-size:11px;color:var(--t3)">42% complete · 50 days remaining · Save KES 87/day to reach target</div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Weekly Milestones</div>
+      <div id="milebod"></div>
+      <button class="bp" onclick="toast('💰 KES 50 added to your savings envelope!')">Add KES 50 to Envelope</button>
+      <button class="bs" style="margin-bottom:0" onclick="toast('📲 Daily Scout tips enabled via SMS')">Enable Daily Scout Tips</button>
+    </div>
+  </div>
+</div>
+
+<!-- DROUGHT ALERT -->
+<div class="scr" id="drought">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">Drought Alert</span><span class="bdg r_" style="font-size:10px;animation:pulse 2s infinite">● LIVE</span></div>
+  <div class="sc">
+    <div style="padding:0 18px">
+      <div style="background:rgba(230,57,70,.08);border:1px solid rgba(230,57,70,.22);border-radius:var(--r);padding:16px;margin-bottom:12px;margin-top:4px">
+        <div style="font-size:11px;font-weight:700;color:var(--rd);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px">⚠️ Alert — Kakamega District</div>
+        <div style="font-size:13px;line-height:1.65"><strong>34%</strong> of maize farmers in Kakamega requested emergency loans in 72 hours — above the 30% early-warning threshold. Guardian Agent has notified the SACCO board to review regional repayment schedules.</div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Emergency Requests — Last 7 Days</div>
+      <div class="card" style="padding:14px"><div style="display:flex;align-items:flex-end;gap:5px;height:92px" id="drbars"></div><div style="display:flex;gap:5px;margin-top:5px" id="drdays"></div></div>
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 9px">Affected Districts</div>
+      <div id="drdists"></div>
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin:4px 0 9px">SACCO Board Actions</div>
+      <div class="cards" style="margin-bottom:13px">
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--g);flex-shrink:0">✓</span><span>Grace period extended by 30 days for all affected Kakamega farmers</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--g);flex-shrink:0">✓</span><span>Emergency relief fund of KES 2,000,000 unlocked for the region</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--am);flex-shrink:0">⏳</span><span>County government drought notification — pending approval</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--t3);flex-shrink:0">○</span><span>Regional insurance claim assessment — scheduled Nov 5</span></div>
+        </div>
+      </div>
+      <button class="bp" onclick="toast('📢 Sending SMS to 847 affected farmers...')" style="margin-bottom:0">Notify All Affected Farmers</button>
+    </div>
+  </div>
+</div>
+
+<!-- DIGNITY FILTER -->
+<div class="scr" id="dignity">
+  <div class="topb"><button class="bk" onclick="nav('settings')">←</button><span class="topbt">Dignity Filter</span><span class="bdg g_">🛡️ Active</span></div>
+  <div class="sc">
+    <div style="padding:0 18px">
+      <div style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:16px;margin-top:4px">Guardian Agent automatically rewrites any dehumanising loan message before it reaches you. Here's how it transforms communications:</div>
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Live Transformation Example</div>
+      <div class="card" style="margin-bottom:8px">
+        <div style="font-size:10px;font-weight:700;color:var(--rd);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">❌ Original System Message (Blocked)</div>
+        <div style="background:rgba(230,57,70,.07);border-radius:var(--rx);padding:12px;font-size:13px;line-height:1.6;color:var(--t2);text-decoration:line-through">"Loan application rejected. Borrower profile: high-risk, unreliable. Repayment history: poor. Blacklisted from future applications."</div>
+      </div>
+      <div style="text-align:center;font-size:20px;margin-bottom:8px;color:var(--g)">↓ Dignity Filter Applied</div>
+      <div class="card" style="margin-bottom:16px">
+        <div style="font-size:10px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">✅ Transformed Message (Sent to Borrower)</div>
+        <div style="background:rgba(29,185,84,.07);border-radius:var(--rx);padding:12px;font-size:13px;line-height:1.6"><strong>Mambo Grace! 🌾</strong><br><br>Your harvest is still growing — let's wait 2 more weeks before reapplying. Here's a tip: save KES 50 daily in your envelope. It automatically improves your eligibility score. You're doing great! 💚</div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Blocked Keywords &amp; Phrases</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px">
+        <span class="bdg r_">risky</span><span class="bdg r_">unreliable</span><span class="bdg r_">rejected</span><span class="bdg r_">blacklisted</span><span class="bdg r_">defaulter</span><span class="bdg r_">bad borrower</span><span class="bdg r_">denied</span><span class="bdg r_">poor history</span><span class="bdg r_">high risk</span><span class="bdg r_">credit failure</span>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Filter Settings</div>
+      <div class="sr" style="border-radius:var(--rs) var(--rs) 4px 4px"><div class="sico" style="background:rgba(29,185,84,.12)">💬</div><span style="flex:1;font-size:14px;font-weight:500">Filter SMS Messages</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="sr"><div class="sico" style="background:rgba(29,185,84,.12)">🔔</div><span style="flex:1;font-size:14px;font-weight:500">Filter Push Notifications</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="sr" style="border-radius:4px 4px var(--rs) var(--rs)"><div class="sico" style="background:rgba(245,166,35,.12)">📞</div><span style="flex:1;font-size:14px;font-weight:500">Voice Script Filtering</span><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
+      <div style="background:rgba(230,57,70,.07);border:1px solid rgba(230,57,70,.18);border-radius:var(--rs);padding:13px;margin:14px 0;font-size:12px;color:var(--t2);line-height:1.65">🆘 If any message ever feels harmful or overwhelming, dial <strong style="color:var(--tx)">*#799#</strong> to immediately pause all AI communication and speak to a live SACCO officer.</div>
+    </div>
+  </div>
+</div>
+
+<!-- USSD -->
+<div class="scr" id="ussd">
+  <div class="topb"><button class="bk" onclick="nav('home')">←</button><span class="topbt">USSD Access</span><div style="width:36px"></div></div>
+  <div class="sc">
+    <div style="padding:0 18px;text-align:center">
+      <div style="font-size:44px;margin:18px 0 12px">📞</div>
+      <div style="font-size:21px;font-weight:700;margin-bottom:8px">No Internet? No Problem.</div>
+      <div style="font-size:13px;color:var(--t2);margin-bottom:22px;line-height:1.65;max-width:280px;margin-left:auto;margin-right:auto">Access JengaLoan from any Kenyan phone. Works on 2G connections, zero data required, no smartphone needed.</div>
+      <div style="background:var(--c1);border-radius:var(--r);padding:22px;margin-bottom:18px">
+        <div style="font-size:38px;font-weight:700;color:var(--g);letter-spacing:2.5px;margin-bottom:6px">*483#</div>
+        <div style="font-size:13px;color:var(--t2)">Works on Safaricom, Airtel &amp; Telkom</div>
+      </div>
+      <div style="background:var(--c1);border-radius:var(--r);padding:16px;text-align:left">
+        <div style="font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">USSD Menu</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+          <div style="display:flex;gap:10px"><span style="color:var(--g);font-weight:600;min-width:22px">1.</span><span>Check Loan Eligibility Score</span></div>
+          <div style="display:flex;gap:10px"><span style="color:var(--g);font-weight:600;min-width:22px">2.</span><span>Apply for Quick Loan</span></div>
+          <div style="display:flex;gap:10px"><span style="color:var(--g);font-weight:600;min-width:22px">3.</span><span>Check Balance &amp; Repay</span></div>
+          <div style="display:flex;gap:10px"><span style="color:var(--g);font-weight:600;min-width:22px">4.</span><span>Scout Agent Tips (Swahili/Sheng)</span></div>
+          <div style="display:flex;gap:10px"><span style="color:var(--g);font-weight:600;min-width:22px">5.</span><span>Savings Envelope Balance</span></div>
+          <div style="display:flex;gap:10px"><span style="color:var(--rd);font-weight:600;min-width:22px">0.</span><span style="color:var(--rd)">Emergency Human Support</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="scr" id="success">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 26px;min-height:100vh;gap:18px">
+    <div id="s_ico" style="width:80px;height:80px;border-radius:50%;background:rgba(29,185,84,.13);display:flex;align-items:center;justify-content:center;font-size:36px;animation:pop .5s ease">✅</div>
+    <h2 id="s_tit" style="font-size:23px;font-weight:700">Success!</h2>
+    <p id="s_msg" style="font-size:14px;color:var(--t2);line-height:1.65;max-width:290px"></p>
+    <button class="bp" id="s_cta" style="max-width:290px;margin-bottom:0">Continue</button>
+    <button id="s_cta2" style="display:none;background:none;border:none;color:var(--t2);font-family:'Fredoka',sans-serif;font-size:13px;cursor:pointer;padding:6px"></button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="tst" id="TOAST"></div>
+
+<script>
+const S={name:'Grace Wanjiku',ini:'GW'};
+let toastT;
+
+function nav(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById(id);
+  if(el){el.classList.add('on');el.querySelectorAll('.sc').forEach(s=>s.scrollTop=0);}
+  if(id==='home')buildHome();
+  if(id==='history')fhist('all');
+  if(id==='loan-detail')buildSched();
+  if(id==='notifs')buildNotifs();
+  if(id==='drought')buildDrought();
+  if(id==='harvest')buildMiles();
+}
+function bnav(el,id){nav(id);}
+function toast(msg,d=2600){
+  const t=document.getElementById('TOAST');
+  clearTimeout(toastT);
+  t.textContent=msg;t.classList.add('on');
+  toastT=setTimeout(()=>t.classList.remove('on'),d);
+}
+function tpw(id,el){const i=document.getElementById(id);if(!i)return;i.type=i.type==='password'?'text':'password';el.textContent=i.type==='password'?'👁':'🙈';}
+function tc(el){el.classList.toggle('on');}
+function rStep(n){
+  [1,2,3].forEach(i=>{
+    const p=document.getElementById('rp'+i);if(p)p.style.display=i===n?'block':'none';
+    const s=document.getElementById('rs'+i);if(s)s.style.background=i<=n?'var(--g)':'rgba(255,255,255,.1)';
+  });
+  const l=document.getElementById('rsl');if(l)l.textContent=n+'/3';
+}
+function pwStr(v,pfx){
+  const s=Math.min(4,Math.floor(v.length/3));
+  const c=['','var(--rd)','var(--am)','#8bc34a','var(--g)'];
+  const h=['','Weak','Fair','Good','Strong'];
+  [1,2,3,4].forEach(i=>{const e=document.getElementById(pfx+i);if(e)e.style.background=i<=s?c[s]:'rgba(255,255,255,.08)';});
+  const hint=document.getElementById('cp_hint');
+  if(hint)hint.textContent=v.length>0?(h[s]+' password'):'';
+}
+function loading(msg,cb,d=1900){
+  const t=document.getElementById('TOAST');clearTimeout(toastT);
+  t.innerHTML='<span style="display:inline-flex;align-items:center;gap:9px"><span style="width:14px;height:14px;border:2px solid rgba(29,185,84,.25);border-top-color:var(--g);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;display:inline-block"></span>'+msg+'</span>';
+  t.classList.add('on');
+  toastT=setTimeout(()=>{t.classList.remove('on');setTimeout(cb,120);},d);
+}
+function succ(ico,tit,msg,cta,action,cta2,act2){
+  document.getElementById('s_ico').textContent=ico;
+  document.getElementById('s_tit').textContent=tit;
+  document.getElementById('s_msg').textContent=msg;
+  const b=document.getElementById('s_cta');b.textContent=cta;b.onclick=action||(()=>nav('home'));
+  const b2=document.getElementById('s_cta2');
+  if(cta2){b2.style.display='block';b2.textContent=cta2;b2.onclick=act2;}else{b2.style.display='none';}
+  nav('success');
+}
+function doLogin(){
+  if(!document.getElementById('le').value||!document.getElementById('lp').value){toast('⚠️ Please fill in both fields');return;}
+  loading('Verifying credentials...',()=>nav('home'));
+}
+function doRegister(){
+  const p1=document.getElementById('r_pw1').value,p2=document.getElementById('r_pw2').value,nm=document.getElementById('r_name').value.trim();
+  if(!p1||p1.length<8){toast('⚠️ Password must be at least 8 characters');return;}
+  if(p1!==p2){toast('⚠️ Passwords do not match');return;}
+  if(nm){S.name=nm;S.ini=nm.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();}
+  loading('Creating your account...',()=>succ('🎉','Account Created!','Welcome to JengaLoan, '+S.name.split(' ')[0]+'! Let\'s set up your preferences to personalise your experience.','Set Preferences →',()=>nav('prefs'),'Skip to App',()=>nav('home')),2000);
+}
+function doReset(){
+  if(!document.getElementById('rst_v').value){toast('⚠️ Please enter your email or phone number');return;}
+  loading('Sending reset link...',()=>succ('🔐','Reset Link Sent','A secure password reset link has been sent to your email and phone via SMS. The link expires in 30 minutes.','Back to Sign In',()=>nav('login')));
+}
+function savePrefs(){
+  loading('Saving your preferences...',()=>succ('✅','Preferences Saved!','JengaLoan is now personalised to your harvest cycle, loan needs, and communication preferences.','Explore JengaLoan',()=>nav('home')));
+}
+function doLogout(){
+  succ('👋','Signed Out','You have been securely signed out. Your data is encrypted and protected under Kenya\'s Data Protection Act 2019.','Sign In Again',()=>nav('welcome'));
+}
+function saveProfile(){
+  const nm=document.getElementById('up_name').value.trim();
+  if(nm){
+    S.name=nm;S.ini=nm.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    ['hname','p_name'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=nm;});
+    ['havatar','p_avatar','up_av'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=S.ini;});
+  }
+  loading('Saving profile...',()=>{toast('✅ Profile updated successfully');setTimeout(()=>nav('profile'),400);},1400);
+}
+function doChangePw(){
+  const c=document.getElementById('cp_cur').value,n=document.getElementById('cp_new').value,f=document.getElementById('cp_conf').value;
+  if(!c||!n||!f){toast('⚠️ Please fill in all three fields');return;}
+  if(n.length<8){toast('⚠️ New password must be at least 8 characters');return;}
+  if(n!==f){toast('⚠️ New passwords do not match');return;}
+  loading('Updating password...',()=>succ('🔒','Password Updated','Your password has been changed successfully. Use your new password next time you sign in to JengaLoan.','Back to Profile',()=>nav('profile')));
+}
+function calcLoan(){
+  const amt=parseFloat(document.getElementById('la_amt').value)||0,mon=parseInt(document.getElementById('la_per').value)||6;
+  if(amt<100){document.getElementById('la_summ').style.display='none';return;}
+  const r=0.09/12,mo=amt*(r*Math.pow(1+r,mon))/(Math.pow(1+r,mon)-1),tot=mo*mon;
+  document.getElementById('la_mo').textContent='KES '+Math.round(mo).toLocaleString();
+  document.getElementById('la_int').textContent='KES '+Math.round(tot-amt).toLocaleString();
+  document.getElementById('la_tot').textContent='KES '+Math.round(tot).toLocaleString();
+  document.getElementById('la_summ').style.display='block';
+}
+function submitLoan(){
+  const a=document.getElementById('la_amt').value;
+  if(!a||parseFloat(a)<100){toast('⚠️ Please enter a valid loan amount');return;}
+  if(parseFloat(a)>25000){toast('⚠️ Amount exceeds your pre-approved limit of KES 25,000');return;}
+  loading('Submitting to Guardian Agent...',()=>succ('🚀','Application Submitted!','Your request for KES '+parseInt(a).toLocaleString()+' is under review. Guardian Agent is analysing your M-Pesa history. Expect a response within 2 hours.','Track Application',()=>nav('agents'),'Back to Home',()=>nav('home')),2200);
+}
+function pickLoan(el,name){
+  document.querySelectorAll('#carousel .lc').forEach(c=>c.style.borderColor='transparent');
+  el.style.borderColor='var(--g)';
+  toast('📋 '+name+' selected — tap Apply to proceed');
+}
+function setAmt(v,bid){
+  document.getElementById('rp_amt').value=v;
+  ['qa1','qa2'].forEach(id=>{const b=document.getElementById(id);if(b)b.style.borderColor=id===bid?'var(--g)':'rgba(255,255,255,.08)';});
+}
+function confPay(){
+  const a=document.getElementById('rp_amt').value;
+  if(!a||parseInt(a)<1){toast('⚠️ Please select or enter a payment amount');return;}
+  loading('Processing M-Pesa payment...',()=>succ('💚','Payment Confirmed!','KES '+parseInt(a).toLocaleString()+' received and applied to your loan. Your JengaScore has been updated. Keep it up!','Back to Home',()=>nav('home'),'View Loan Details',()=>nav('loan-detail')),2000);
+}
+const actData=[
+  {ico:'✅',bg:'rgba(29,185,84,.12)',n:'Loan Repayment',d:'Oct 1, 2025 · Harvest Bridge',a:'-KES 2,500',c:'#e63946'},
+  {ico:'💰',bg:'rgba(58,134,255,.12)',n:'Loan Disbursed',d:'Sep 15, 2025 · School Fees',a:'+KES 15,000',c:'#1DB954'},
+  {ico:'📊',bg:'rgba(245,166,35,.12)',n:'Score Updated',d:'Sep 10, 2025 · Scout Agent',a:'750 pts',c:'#f5a623'},
+  {ico:'✅',bg:'rgba(29,185,84,.12)',n:'Full Repayment',d:'Aug 3, 2025 · Farm Inputs',a:'Cleared',c:'#1DB954'},
+];
+function buildHome(){
+  document.getElementById('hname').textContent=S.name;
+  document.getElementById('havatar').textContent=S.ini;
+  const nb=document.getElementById('nbadge');if(nb)nb.style.display=notifsData.some(n=>!n.read)?'block':'none';
+  const el=document.getElementById('actlist');if(!el)return;
+  el.innerHTML=actData.map(a=>`<div onclick="nav('history')" style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer"><div style="width:38px;height:38px;border-radius:11px;background:${a.bg};display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${a.ico}</div><div style="flex:1"><div style="font-size:13px;font-weight:500;margin-bottom:2px">${a.n}</div><div style="font-size:11px;color:var(--t3)">${a.d}</div></div><div style="font-size:13px;font-weight:600;color:${a.c}">${a.a}</div></div>`).join('');
+}
+const loansData=[
+  {name:'Harvest Bridge',amt:'KES 15,000',date:'Sep 15, 2025',st:'active',bc:'a_',bl:'⏳ Active',pct:40,pc:'var(--am)'},
+  {name:'School Fees',amt:'KES 8,500',date:'Apr 1, 2025',st:'closed',bc:'g_',bl:'✓ Cleared',pct:100,pc:'var(--g)'},
+  {name:'Farm Inputs',amt:'KES 5,000',date:'Jan 10, 2025',st:'closed',bc:'g_',bl:'✓ Cleared',pct:100,pc:'var(--g)'},
+  {name:'Emergency Shield',amt:'KES 3,200',date:'Nov 2, 2024',st:'closed',bc:'g_',bl:'✓ Cleared',pct:100,pc:'var(--g)'},
+];
+function fhist(type){
+  ['all','active','closed'].forEach(t=>{const b=document.getElementById('htab_'+t);if(b)b.classList.toggle('on',t===type);});
+  const items=type==='all'?loansData:loansData.filter(l=>l.st===type);
+  const el=document.getElementById('hbody');if(!el)return;
+  el.innerHTML=items.length?items.map(l=>`<div onclick="nav('loan-detail')" style="display:flex;align-items:center;gap:12px;padding:13px;background:var(--c1);border-radius:var(--rs);margin-bottom:8px;cursor:pointer;animation:slideUp .3s ease"><div style="width:42px;height:42px;border-radius:12px;background:${l.st==='active'?'rgba(245,166,35,.12)':'rgba(29,185,84,.12)'};display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">${l.st==='active'?'⏳':'✅'}</div><div style="flex:1"><div style="font-size:13px;font-weight:600;margin-bottom:2px">${l.name}</div><div style="font-size:11px;color:var(--t3)">${l.date}</div><div class="prog" style="margin-top:6px;height:4px"><div class="prog-b" style="width:${l.pct}%;background:${l.pc}"></div></div></div><div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:600;margin-bottom:5px">${l.amt}</div><span class="bdg ${l.bc}" style="font-size:10px">${l.bl}</span></div></div>`).join(''):'<div style="text-align:center;padding:40px 0;color:var(--t3);font-size:14px">No '+type+' loans</div>';
+}
+const schedData=[
+  {m:'Oct 2025',a:'KES 2,563',s:'paid'},{m:'Nov 2025',a:'KES 2,563',s:'due'},
+  {m:'Dec 2025',a:'KES 2,563',s:'upcoming'},{m:'Jan 2026',a:'KES 2,563',s:'upcoming'},
+  {m:'Feb 2026',a:'KES 2,563',s:'upcoming'},{m:'Mar 2026',a:'KES 2,747',s:'final'},
+];
+const schedIco={paid:'✅',due:'⏳',upcoming:'🔵',final:'🏁'};
+const schedBdg={paid:'g_',due:'a_',upcoming:'b_',final:'p_'};
+const schedLbl={paid:'Paid',due:'Due Now',upcoming:'Upcoming',final:'Final'};
+function buildSched(){
+  const el=document.getElementById('schedbody');if(!el)return;
+  el.innerHTML=schedData.map(s=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--c1);border-radius:var(--rx);margin-bottom:6px"><div style="display:flex;align-items:center;gap:9px"><span style="font-size:16px">${schedIco[s.s]}</span><span style="font-size:13px;font-weight:500">${s.m}</span></div><div style="text-align:right"><div style="font-size:13px;font-weight:600">${s.a}</div><span class="bdg ${schedBdg[s.s]}" style="font-size:10px">${schedLbl[s.s]}</span></div></div>`).join('');
+}
+const notifsData=[
+  {ico:'🤖',tit:'Scout Agent Tip',msg:"Mambo! Save KES 50 today to build your harvest buffer. Only 6 weeks to go! 🌽",time:'2 min ago',read:false,col:'rgba(29,185,84,.09)'},
+  {ico:'✅',tit:'Repayment Confirmed',msg:'Your KES 2,563 October payment was received and applied to your balance.',time:'3 days ago',read:false,col:'rgba(29,185,84,.09)'},
+  {ico:'⚠️',tit:'Drought Alert — Kakamega',msg:'Guardian Agent detected unusual emergency loan activity in your district. Your grace period has been extended by 30 days.',time:'5 days ago',read:false,col:'rgba(230,57,70,.07)'},
+  {ico:'🏦',tit:'SACCO Connect',msg:"Sarah Kamau reviewed your Dignity Brief and will call you Thursday at 10am.",time:'1 week ago',read:true,col:'rgba(58,134,255,.07)'},
+  {ico:'📊',tit:'JengaScore Updated',msg:'Your score increased to 750 (Excellent). You now qualify for loans up to KES 25,000.',time:'2 weeks ago',read:true,col:'rgba(245,166,35,.07)'},
+  {ico:'🔐',tit:'Security Notice',msg:"A new login was detected from Kakamega, Kenya. If this wasn't you, dial *#799# immediately.",time:'3 weeks ago',read:true,col:'rgba(124,77,255,.07)'},
+];
+function buildNotifs(){
+  const el=document.getElementById('notifbody');if(!el)return;
+  const nb=document.getElementById('nbadge');if(nb)nb.style.display=notifsData.some(n=>!n.read)?'block':'none';
+  el.innerHTML=notifsData.map((n,i)=>`<div onclick="notifsData[${i}].read=true;buildNotifs()" style="display:flex;gap:11px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer"><div style="width:38px;height:38px;border-radius:11px;background:${n.col};display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${n.ico}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;gap:6px"><span style="font-size:13px;font-weight:${n.read?500:600}">${n.tit}</span>${!n.read?'<span style="width:7px;height:7px;border-radius:50%;background:var(--g);flex-shrink:0"></span>':''}</div><div style="font-size:12px;color:var(--t2);line-height:1.55">${n.msg}</div><div style="font-size:11px;color:var(--t3);margin-top:3px">${n.time}</div></div></div>`).join('');
+}
+function markAllRead(){notifsData.forEach(n=>n.read=true);buildNotifs();toast('✅ All notifications marked as read');}
+function buildDrought(){
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],vals=[12,18,22,29,34,31,34],mx=34;
+  const bc=document.getElementById('drbars'),dc=document.getElementById('drdays');
+  if(!bc)return;
+  bc.innerHTML=vals.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><div style="font-size:9px;color:${v>=30?'var(--rd)':'var(--t3)'};font-weight:600">${v}%</div><div style="width:100%;border-radius:3px 3px 0 0;background:${v>=30?'var(--rd)':'var(--g)'};height:${Math.round(v/mx*76)}px;transition:height 1s ease .${i}s"></div></div>`).join('');
+  dc.innerHTML=days.map(d=>`<div style="flex:1;text-align:center;font-size:9px;color:var(--t3)">${d}</div>`).join('');
+  const dists=[{n:'Kakamega Central',p:34,l:'Critical',c:'r_'},{n:'Lugari Sub-county',p:28,l:'High',c:'a_'},{n:'Mumias West',p:21,l:'Moderate',c:'a_'},{n:'Butere',p:14,l:'Low',c:'g_'}];
+  const dd=document.getElementById('drdists');if(!dd)return;
+  dd.innerHTML=dists.map(d=>`<div class="cards" style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><span style="font-size:13px;font-weight:600">${d.n}</span><span class="bdg ${d.c}">${d.l}</span></div><div class="prog"><div class="prog-b" style="width:${d.p}%;background:${d.p>=30?'var(--rd)':d.p>=20?'var(--am)':'var(--g)'}"></div></div><div style="font-size:11px;color:var(--t3);margin-top:3px">${d.p}% emergency loan requests this week</div></div>`).join('');
+}
+const milesData=[
+  {w:'Week 1',t:'Save KES 350 (KES 50/day)',done:true},{w:'Week 2',t:'Save KES 350 (KES 50/day)',done:true},
+  {w:'Week 3',t:'Save KES 350 (KES 50/day)',done:true},{w:'Week 4',t:'Save KES 350 (KES 50/day)',done:false},
+  {w:'Week 5',t:'Confirm harvest date with Scout Agent',done:false},{w:'Week 6',t:'Prepare repayment plan with Sarah (SACCO)',done:false},
+  {w:'Harvest Day',t:'Maize sold · Loan repayment auto-triggered',done:false},
+];
+function buildMiles(){
+  const el=document.getElementById('milebod');if(!el)return;
+  el.innerHTML=milesData.map(m=>`<div style="display:flex;gap:10px;padding:10px 12px;background:var(--c1);border-radius:var(--rx);margin-bottom:6px;opacity:${m.done?1:.6}"><span style="font-size:15px;flex-shrink:0">${m.done?'✅':'⬜'}</span><div><div style="font-size:11px;color:var(--t2);margin-bottom:2px">${m.w}</div><div style="font-size:13px;font-weight:500">${m.t}</div></div></div>`).join('');
+}
+// Boot
+setTimeout(()=>nav('welcome'),2350);
+</script>
+</body>
+</html>
